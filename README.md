@@ -1,4 +1,11 @@
-# pokemonalmaeterna
+# Pokémon Alma Eterna
+
+## Probar el juego
+
+[**Abrir Pokémon Alma Eterna**](https://shonydev.github.io/pokemonalmaeterna/)
+
+El prototipo web está publicado en GitHub Pages. Podés abrirlo directamente desde Safari en iPhone.
 
 ## Publicación web
-El prototipo se publica automáticamente en GitHub Pages mediante GitHub Actions.
+
+El sitio se actualiza automáticamente mediante GitHub Actions cada vez que se publica un cambio en la rama `main`.
