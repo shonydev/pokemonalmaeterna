@@ -38,8 +38,8 @@ canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rend
 .face-buttons button:active{transform:translateY(3px);box-shadow:0 1px 0 #45375f}
 .face-a{right:4px;top:48px;background:linear-gradient(145deg,#d58ab4,#a9568c)}
 .face-b{left:10px;top:69px;background:linear-gradient(145deg,#a98bd2,#7253aa)}
-.face-x{right:28px;top:0;background:linear-gradient(145deg,#9c8acb,#6e5ca6)}
-.face-y{left:0;top:25px;background:linear-gradient(145deg,#b8a2d9,#8170b5)}
+.face-x{left:0;top:0;width:38px!important;height:22px!important;border-radius:12px!important;font-size:9px!important;background:linear-gradient(145deg,#9c8acb,#6e5ca6)}
+.face-y{right:0;top:0;width:38px!important;height:22px!important;border-radius:12px!important;font-size:9px!important;background:linear-gradient(145deg,#b8a2d9,#8170b5)}
 .system-buttons{height:35px;display:flex;align-items:center;justify-content:center;gap:17px}
 .system-pill{height:12px;min-width:43px;padding:0 9px;border-radius:9px;background:linear-gradient(#504665,#302941);border:1px solid #9c8ab8;color:#d8cfea;font-size:6px;font-weight:900;letter-spacing:1px;box-shadow:0 2px 0 #413555}
 .system-pill:active{transform:translateY(1px);box-shadow:0 1px 0 #413555}
