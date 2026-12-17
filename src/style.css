@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@600;700;800;900&display=swap');
+:root{font-family:'Nunito',system-ui,sans-serif;color:#f8f2dc;background:#172c27;font-synthesis:none;text-rendering:optimizeLegibility}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body,#root{margin:0;min-height:100%;width:100%}
+body{min-height:100dvh;background:radial-gradient(ellipse at 50% 0%,#35584a 0,#203b33 44%,#142822 100%);overscroll-behavior:none;touch-action:pan-y}
+button{font:inherit;border:0;cursor:pointer;touch-action:none;user-select:none}
+.shell{width:min(100%,520px);min-height:100dvh;margin:auto;padding:calc(env(safe-area-inset-top) + 13px) 18px calc(env(safe-area-inset-bottom) + 12px);display:flex;flex-direction:column;gap:14px;position:relative}
+.topbar{display:flex;align-items:center;gap:11px;min-height:43px}
+.brand-mark{width:38px;height:38px;border-radius:12px;background:#e6bd62;color:#334b3d;display:grid;place-items:center;font-size:25px;box-shadow:inset 0 -3px #c7963f}
+.eyebrow{font-size:8px;letter-spacing:2px;color:#c6d4b3;font-weight:900}
+h1{font-size:17px;line-height:1.25;margin:2px 0 0;font-weight:900;letter-spacing:-.5px}
+h1 span{color:#f0cb76}
+.sound{margin-left:auto;width:38px;height:38px;border-radius:50%;background:#345449;color:#f4d58a;font-size:20px;border:1px solid #62816a}
+.game-wrap{background:#e7d5a7;padding:8px;border:3px solid #7f9b6d;border-radius:13px;box-shadow:0 7px 0 #10231e,0 12px 24px #08171180}
+.location{height:25px;display:flex;align-items:center;gap:7px;padding:0 5px 7px;color:#344c3a;font-size:9px;font-weight:900;letter-spacing:1.5px}
+.pin{font-size:8px;color:#bb6652}.weather{margin-left:auto;letter-spacing:0;font-size:10px}
+.screen{width:100%;aspect-ratio:4/3;background:#75b85b;border:3px solid #344f40;border-radius:4px;overflow:hidden;box-shadow:inset 0 0 0 2px #b5c18c}
+canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+.hint{height:19px;padding:5px 3px 0;color:#536747;font-size:10px;font-weight:900;text-align:center}
+.controls{display:flex;align-items:center;justify-content:space-between;padding:2px 16px 0;min-height:137px}
+.dpad{position:relative;width:132px;height:132px}
+.dpad button{position:absolute;width:43px;height:43px;background:linear-gradient(145deg,#536a5b,#30483c);color:#f3e8c7;border:2px solid #718675;border-radius:8px;font-size:17px;box-shadow:0 4px 0 #172c24;display:grid;place-items:center}
+.dpad button:active,.a-button:active{transform:translateY(3px);box-shadow:0 1px 0 #172c24}
+.dpad .up{left:44px;top:0}.dpad .down{left:44px;bottom:0}.dpad .left{left:0;top:44px}.dpad .right{right:0;top:44px}
+.center-dot{position:absolute;left:54px;top:54px;width:25px;height:25px;border-radius:50%;background:#243a30;pointer-events:none}
+.action-area{display:flex;flex-direction:column;align-items:center;gap:7px;margin-right:6px}
+.action-caption,.action-note{font-size:8px;letter-spacing:1.5px;font-weight:900;color:#b8c8a8}
+.a-button{width:66px;height:66px;border-radius:50%;background:linear-gradient(145deg,#e77b70,#b94e4b);color:#fff6dd;font-size:26px;font-weight:900;border:3px solid #f1b1a0;box-shadow:0 5px 0 #713b3a}
+footer{display:flex;justify-content:space-between;color:#8fa58d;font-size:8px;letter-spacing:1.5px;font-weight:900;margin-top:auto;padding:0 3px}
+.dialog{position:absolute;left:23px;right:23px;bottom:calc(env(safe-area-inset-bottom) + 162px);min-height:95px;background:#f4e9c9;color:#344637;border:4px solid #6d8864;border-radius:9px;padding:12px 14px;box-shadow:0 5px 0 #172c24;z-index:3}
+.dialog-name{font-size:9px;letter-spacing:1.5px;color:#a45145;font-weight:900}
+.dialog p{font-size:14px;font-weight:800;margin:8px 0}
+.dialog-next{text-align:right;font-size:8px;letter-spacing:1px;color:#728365;font-weight:900}
+@media(min-height:780px){.shell{justify-content:flex-start;gap:18px}.controls{margin-top:5px}.screen{max-height: min(58dvh,480px)}}
+@media(max-height:700px){.shell{gap:9px;padding-top:calc(env(safe-area-inset-top) + 8px)}.controls{min-height:112px}.dpad{transform:scale(.82);transform-origin:left center}.a-button{width:56px;height:56px}.dialog{bottom:calc(env(safe-area-inset-bottom) + 128px)}}
