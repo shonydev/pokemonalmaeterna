@@ -221,8 +221,8 @@ function Game() {
             </div>
           </div>
           <div className="face-buttons" aria-label="Botones de acción">
-            <button className="face-x" aria-label="X">X</button>
-            <button className="face-y" aria-label="Y">Y</button>
+            <button className="face-x" aria-label="L">L</button>
+            <button className="face-y" aria-label="R">R</button>
             <button className="face-a" aria-label="A" onClick={interact}>A</button>
             <button className="face-b" aria-label="B" onClick={interact}>B</button>
           </div>
