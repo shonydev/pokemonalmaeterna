@@ -3,7 +3,7 @@ export const MAP_W = 44;
 export const MAP_H = 34;
 
 // Tile codes: 0 grass, 1 path, 2 water, 3 flower grass, 4 dark grass.
-export const world = Array.from({ length: MAP_H }, (_, y) =>
+export const world: number[][] = Array.from({ length: MAP_H }, (_, y) =>
   Array.from({ length: MAP_W }, (_, x) => {
     if (x === 0 || y === 0 || x === MAP_W - 1 || y === MAP_H - 1) return 4;
     if ((x >= 19 && x <= 23 && y >= 1 && y <= 7) || (x >= 20 && x <= 24 && y >= 2 && y <= 6)) return 2;
