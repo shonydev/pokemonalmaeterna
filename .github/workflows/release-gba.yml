@@ -17,7 +17,7 @@ jobs:
       - name: Install utilities
         run: |
           apt-get update
-          apt-get install -y git make
+          apt-get install -y git make gh
       - name: Checkout
         uses: actions/checkout@v4
       - name: Get Butano
