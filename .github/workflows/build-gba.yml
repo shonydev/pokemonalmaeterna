@@ -1,13 +1,10 @@
 name: Build GBA ROM
-
 on:
   push:
     branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -17,7 +14,7 @@ jobs:
       - name: Install build utilities
         run: |
           apt-get update
-          apt-get install -y git make
+          apt-get install -y git make python3-pil
       - name: Checkout game
         uses: actions/checkout@v4
       - name: Get Butano
@@ -28,6 +25,8 @@ jobs:
           command -v arm-none-eabi-g++
           command -v make
           arm-none-eabi-g++ --version
+      - name: Prepare graphics
+        run: python3 tools/prepare_graphics.py
       - name: Compile ROM
         run: |
           export PATH="$DEVKITARM/bin:$DEVKITPRO/tools/bin:$PATH"

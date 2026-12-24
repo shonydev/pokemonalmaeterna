@@ -1,14 +1,10 @@
 name: Build and publish GBA release
-
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: write
-
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -17,7 +13,7 @@ jobs:
       - name: Install utilities
         run: |
           apt-get update
-          apt-get install -y git make gh
+          apt-get install -y git make gh python3-pil
       - name: Checkout
         uses: actions/checkout@v4
       - name: Get Butano
@@ -27,6 +23,8 @@ jobs:
           echo "$DEVKITARM/bin:$DEVKITPRO/tools/bin" >> "$GITHUB_PATH"
           export PATH="$DEVKITARM/bin:$DEVKITPRO/tools/bin:$PATH"
           arm-none-eabi-g++ --version
+      - name: Prepare graphics
+        run: python3 tools/prepare_graphics.py
       - name: Compile ROM
         run: |
           export PATH="$DEVKITARM/bin:$DEVKITPRO/tools/bin:$PATH"
@@ -35,13 +33,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v0.1.0 pokemonalmaeterna.gba \
+          gh release create v0.1.1 pokemonalmaeterna.gba \
             --repo "$GITHUB_REPOSITORY" \
-            --title "v0.1.0 – Primera demo" \
-            --notes "Primera demo jugable de Pokémon Alma Eterna para Game Boy Advance.
-
-          Incluye:
-          - Escena inicial renderizada a 240×160.
-          - Movimiento del protagonista con la cruceta.
-          - Criatura acompañante de prueba.
-          - Proyecto nativo C++ con Butano."
+            --title "v0.1.1 – Primera ciudad jugable" \
+            --notes "Nueva compilación de prueba para Game Boy Advance.\n\nIncluye escenario de ciudad con recursos Serene Village, protagonista móvil y renderizado de fondos/sprites con Butano."
