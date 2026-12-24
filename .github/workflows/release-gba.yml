@@ -1,0 +1,47 @@
+name: Build and publish GBA release
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    container: devkitpro/devkitarm:latest
+    steps:
+      - name: Install utilities
+        run: |
+          apt-get update
+          apt-get install -y git make
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Get Butano
+        run: git clone --depth 1 https://github.com/GValiente/butano.git ../butano
+      - name: Verify toolchain
+        run: |
+          echo "$DEVKITARM/bin:$DEVKITPRO/tools/bin" >> "$GITHUB_PATH"
+          export PATH="$DEVKITARM/bin:$DEVKITPRO/tools/bin:$PATH"
+          arm-none-eabi-g++ --version
+      - name: Compile ROM
+        run: |
+          export PATH="$DEVKITARM/bin:$DEVKITPRO/tools/bin:$PATH"
+          make -j2 LIBBUTANO=../butano/butano
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.1.0 pokemonalmaeterna.gba \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "v0.1.0 – Primera demo" \
+            --notes "Primera demo jugable de Pokémon Alma Eterna para Game Boy Advance.
+
+          Incluye:
+          - Escena inicial renderizada a 240×160.
+          - Movimiento del protagonista con la cruceta.
+          - Criatura acompañante de prueba.
+          - Proyecto nativo C++ con Butano."
