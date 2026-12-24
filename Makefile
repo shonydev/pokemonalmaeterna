@@ -1,9 +1,35 @@
-# Butano project Makefile
+# Pokémon Alma Eterna — Butano project
 TARGET := pokemonalmaeterna
-ROM_TITLE := ALMAETERNA
-ROM_CODE := PAE
+BUILD := build
 
-LIBBUTANO ?= ../butano/butano
-LIBBUTANOABS := $(abspath $(LIBBUTANO))
+LIBBUTANO := ../butano/butano
+PYTHON := python3
 
-include $(LIBBUTANO)/butano.mak
+SOURCES := src
+INCLUDES := include
+DATA :=
+GRAPHICS :=
+AUDIO :=
+AUDIOBACKEND := null
+DMGAUDIO :=
+DMGAUDIOBACKEND := null
+
+ROMTITLE := ALMAETERNA
+ROMCODE := PAE
+
+USERFLAGS := -O2
+USERCXXFLAGS := -std=gnu++17
+USERASFLAGS :=
+USERLDFLAGS :=
+USERLIBDIRS :=
+USERLIBS :=
+DEFAULTLIBS :=
+STACKTRACE :=
+USERBUILD :=
+EXTTOOL :=
+
+ifndef LIBBUTANOABS
+export LIBBUTANOABS := $(realpath $(LIBBUTANO))
+endif
+
+include $(LIBBUTANOABS)/butano.mak
