@@ -1,0 +1,33 @@
+name: Build GBA ROM
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkitarm:latest
+    steps:
+      - name: Install GBA development tools
+        run: |
+          pacman -Sy --noconfirm
+          pacman -S --noconfirm --needed gba-dev git
+      - name: Checkout game
+        uses: actions/checkout@v4
+      - name: Get Butano
+        run: git clone --depth 1 https://github.com/GValiente/butano.git ../butano
+      - name: Compile ROM
+        run: make -j2 LIBBUTANO=../butano/butano
+      - name: Upload ROM
+        uses: actions/upload-artifact@v4
+        with:
+          name: pokemonalmaeterna-gba
+          path: pokemonalmaeterna.gba
+          if-no-files-found: error
+          retention-days: 30
