@@ -1,20 +1,20 @@
 # Pokémon Alma Eterna — GBA
 
-Proyecto de RPG original para Game Boy Advance, desarrollado en C++ con [Butano](https://github.com/GValiente/butano).
+RPG independiente para Game Boy Advance, escrito en C++ con Butano.
 
-## Estado
+## Demo 0.1 — primera escena
 
-**Etapa 0 — base nativa y compilación automatizada.** Este repositorio ya no contiene la PWA anterior. La primera meta es generar una ROM `.gba` reproducible desde GitHub Actions y después incorporar el mapa de prueba, el protagonista y el compañero.
+- Escena de 240 × 160 píxeles en modo bitmap de GBA.
+- Mapa original con hierba, camino, árboles y una casa.
+- Entrenador y criatura acompañante dibujados por código como placeholders originales.
+- Movimiento del entrenador con la cruceta; el compañero sigue su posición anterior.
+- Sin ROMs ni recursos extraídos de juegos comerciales.
 
-## Requisitos locales
+## Compilar localmente
 
-- devkitARM (devkitPro)
-- GNU Make
-- Git
+Requisitos: devkitARM/devkitPro, GNU Make y Git.
 
-## Compilar
-
-Cloná este repositorio y Butano en el mismo directorio de trabajo:
+Cloná Butano al lado del repositorio:
 
 ```sh
 git clone https://github.com/shonydev/pokemonalmaeterna.git
@@ -23,16 +23,20 @@ cd pokemonalmaeterna
 make LIBBUTANO=../butano/butano
 ```
 
-El resultado es `pokemonalmaeterna.gba`.
+Se genera `pokemonalmaeterna.gba`.
 
-## Compilación en GitHub
+## Compilación automática
 
-Cada push a `main` y cada ejecución manual dispara el workflow **Build GBA ROM**. La ROM se publica como artefacto descargable de la ejecución de Actions.
+Cada push a `main` y cada ejecución manual ejecuta **Build GBA ROM**. Al terminar, descargá el artefacto `pokemonalmaeterna-gba` desde la ejecución de GitHub Actions.
 
-## Controles previstos
+## Controles
 
-La primera demo incorporará movimiento con la cruceta. A/B y START se asignarán a interacciones y menú en etapas posteriores.
+- Cruceta: mover al entrenador.
+- El compañero intenta mantener la posición anterior del entrenador.
 
-## Licencias y propiedad intelectual
+## Próximos hitos
 
-Los recursos gráficos, música, personajes y nombres definitivos deberán ser originales o contar con licencia compatible. Este proyecto no incluye ROMs ni assets extraídos de juegos comerciales.
+1. Reemplazar los placeholders por sprites pixel-art en archivos de recursos.
+2. Añadir colisiones y transiciones de mapas.
+3. Implementar animaciones de caminar y seguimiento real del compañero.
+4. Incorporar diálogo, menú y sistema de guardado.
