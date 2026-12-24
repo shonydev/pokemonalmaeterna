@@ -9,7 +9,7 @@ namespace
 {
     constexpr int SCREEN_W = 240;
     constexpr int SCREEN_H = 160;
-    constexpr unsigned short* VRAM = reinterpret_cast<unsigned short*>(0x06000000);
+    unsigned short* const VRAM = reinterpret_cast<unsigned short*>(0x06000000);
     constexpr unsigned int REG_DISPCNT = 0x04000000;
 
     constexpr unsigned short rgb(int r, int g, int b)
